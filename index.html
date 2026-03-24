@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChDPU MUT - Imtihon Platformasi</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode" id="main-body">
+
+    <div class="global-nav hidden" id="global-nav">
+        <div class="logo-area" onclick="logout()" title="Tizimdan chiqish" style="cursor: pointer;">
+            <img src="logo.png" alt="ChDPU Logo" class="nav-logo">
+            <span>CHDPU MUT</span>
+        </div>
+        <div class="nav-right">
+            <button id="exit-test-btn" class="nav-btn-small hidden" onclick="exitTest()">🚪 Testdan chiqish</button>
+            <button id="theme-toggle" onclick="toggleTheme()" class="theme-btn">🌙 Tungi rejim</button>
+            <div id="exam-timer" class="timer hidden">15:00</div>
+        </div>
+    </div>
+
+    <div id="welcome-screen" class="screen active fade-in">
+        <div class="bg-image"></div>
+        <div class="overlay">
+            <img src="logo.png" alt="ChDPU Logo" class="top-left-logo">
+            
+            <div class="hero-content slide-up">
+                <h1 class="huge-title">Xush kelibsiz!</h1>
+                <p class="subtitle">
+                    Chirchiq Davlat Pedagogika Universiteti san’atshunoslik fakulteti musiqiy ta’lim yo’nalishi 2025-2026 yakuniy imtihon uchun testar to’plami platformasiga
+                </p>
+                <p class="author">Talabalar uchun maxsus ishlab chiqilgan professional tayyorgarlik tizimi.</p>
+                
+                <div class="login-box glass-panel">
+                    <input type="text" id="student-name" class="premium-input" placeholder="Ism va Familiyangizni kiriting..." autocomplete="off">
+                    <button class="btn-premium pulse-anim" onclick="handleLogin()">Tizimga kirish</button>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://t.me/atamuratovs" target="_blank"><img src="tg.png" alt="Telegram"></a>
+                    <a href="https://www.instagram.com/strovln" target="_blank"><img src="insta.png" alt="Instagram"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard-screen" class="screen hidden fade-in">
+        <div class="container">
+            <h2 class="section-title">Hurmatli <span id="display-student-name" style="color: var(--accent-green);"></span>, yo'nalishni tanlang</h2>
+            
+            <div class="stats-overview glass-panel" style="margin-bottom: 30px;">
+                <div class="stat-box">O'zlashtirildi: <b id="total-learned" class="text-success">0</b> / 800</div>
+                <div class="stat-box">Xatolar: <b id="total-errors" class="text-error">0</b></div>
+            </div>
+
+            <div class="grid-layout">
+                <button class="card-btn" onclick="startTest('musiqa_nazariyasi')">Musiqa nazariyasi</button>
+                <button class="card-btn" onclick="startTest('cholgu_ijrochiligi')">Cholg'u ijrochiligi</button>
+                <button class="card-btn" onclick="startTest('vokal_ijrochiligi')">Vokal ijrochiligi</button>
+                <button class="card-btn" onclick="startTest('metodika_repertuar')">Metodika va repertuar</button>
+                <button class="card-btn btn-special" onclick="startTest('mixed')">786...800 Aralash (20 ta random)</button>
+                <button class="card-btn btn-dark" onclick="toggleChapters()">Barcha testlar (1-800 ketma-ket)</button>
+                <button class="card-btn error-btn" id="error-work-btn" onclick="startErrorWork()" disabled>Xatolar ustida ishlash (0)</button>
+            </div>
+
+            <div id="chapters-grid" class="hidden chapters-container slide-up"></div>
+        </div>
+    </div>
+
+    <div id="test-screen" class="screen hidden fade-in">
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+        
+        <div class="container test-wrapper">
+            <div class="test-sidebar">
+                <div class="live-score glass-panel">
+                    ✅ To'g'ri: <span id="score-correct" class="text-success">0</span><br>
+                    ❌ Xato: <span id="score-wrong" class="text-error">0</span>
+                </div>
+                <div class="indicator-grid" id="map" style="margin-top: 20px;"></div>
+            </div>
+
+            <div class="main-test-area">
+                <div id="question-box" class="q-card slide-up"></div>
+                <div class="navigation" style="margin-top: 20px; display: flex; justify-content: space-between;">
+                    <button class="nav-btn" onclick="move(-1)">⬅️ Oldingi</button>
+                    <button class="nav-btn btn-finish hidden" id="finish-trigger" onclick="finishExam()">Yakunlash ✔️</button>
+                    <button class="nav-btn" onclick="move(1)">Keyingi ➡️</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="main-footer" class="hidden">
+        <p>&#169; 2025-2026 Adham’s development</p>
+        <div class="footer-socials">
+            <a href="https://t.me/atamuratovs" target="_blank"><img src="tg.png" alt="TG"></a>
+            <a href="https://www.instagram.com/strovln" target="_blank"><img src="insta.png" alt="IN"></a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
